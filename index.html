@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home - Portfolio</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0d1117;
+      color: white;
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    body.light-mode { background: #f2f2f2; color: #000; }
+
+    header {
+      background: #161b22;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background 0.3s ease;
+    }
+    body.light-mode header { background: #030202; }
+    header h2 { color: #00e3a5; }
+
+    nav { display: flex; align-items: center; }
+    nav a {
+      margin: 0 15px; text-decoration: none;
+      color: #00e3a5; font-weight: bold; font-size: 16px;
+    }
+    nav a:hover { color: #ffffff; }
+    .toggle-icon {
+      font-size: 20px; color: #00e3a5; cursor: pointer; margin-left: 20px;
+    }
+    body.light-mode .toggle-icon { color: #006f54; }
+
+    .hero {
+      display: flex; justify-content: space-between; align-items: center; padding: 60px;
+    }
+    .hero-text { max-width: 50%; }
+    .hero-text h1 span { color: #00e3a5; }
+    .hero-text button {
+      background: #00e3a5; border: none; padding: 12px 20px;
+      border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 20px;
+    }
+    .hero img { width: 300px; border-radius: 16px; animation: float 4s ease-in-out infinite; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .services { text-align: center; padding: 60px; }
+    .cards {
+      display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+    }
+
+    /* Cards with hover effect */
+    .card {
+      background: #161b22;
+      padding: 20px;
+      border-radius: 12px;
+      width: 250px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+      color: white;
+    }
+    .card h3 { color: #00e3a5; margin-bottom: 10px; }
+    .card p { color: #ffffff; }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 227, 165, 0.4);
+    }
+
+    /* Light mode: cards text becomes white */
+    body.light-mode .card h3,
+    body.light-mode .card p {
+      color: white;
+    }
+
+    /* Modal */
+    .modal {
+      display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+      width: 100%; height: 100%; overflow: auto;
+      background-color: rgba(0,0,0,0.7);
+    }
+    .modal-content {
+      background-color: #161b22; margin: 10% auto; padding: 20px;
+      border-radius: 10px; width: 90%; max-width: 400px; color: white; position: relative;
+    }
+    .modal-content h3 { color: #00e3a5; margin-bottom: 20px; }
+    .modal-content input, .modal-content textarea {
+      width: 100%; padding: 10px; margin: 10px 0; border: none; border-radius: 5px;
+    }
+    .modal-content button {
+      background-color: #00e3a5; border: none; padding: 10px 20px;
+      border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px;
+    }
+    .close {
+      color: white; position: absolute; top: 10px; right: 15px;
+      font-size: 22px; font-weight: bold; cursor: pointer;
+    }
+    .close:hover { color: #ccc; }
+    body.light-mode .modal-content { background: #fff; color: #000; }
+    body.light-mode .modal-content h3 { color: #00b383; }
+
+    /* Toast */
+    .toast {
+      visibility: hidden; min-width: 200px;
+      background: #00e3a5; color: #000;
+      text-align: center; border-radius: 8px; padding: 12px;
+      position: fixed; z-index: 2000; left: 50%; bottom: 30px;
+      transform: translateX(-50%); font-weight: bold;
+    }
+    .toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+    @keyframes fadein { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+    @keyframes fadeout { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
+
+    /* WhatsApp btn */
+    .whatsapp-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #25D366; color: white; text-decoration: none;
+      padding: 10px 15px; border-radius: 8px; margin-top: 15px; font-weight: bold;
+    }
+    .whatsapp-btn i { font-size: 18px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <h2>Portfolio</h2>
+    <nav>
+      <a href="index.html">Home</a>
+      
+      <a href="project.html">Projects</a>
+      <a href="resume.html">Resume</a>
+      <i class="fas fa-moon toggle-icon" onclick="toggleTheme()" title="Toggle dark/light mode"></i>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <p>Hello, I'm</p>
+      <h1><span>Mohamed Abdikadir</span></h1>
+      <h3>Graphic Designer</h3>
+      <p>Hello welcome this is my web page Portfolio. I hope you are happy with my work that you can see now.</p>
+      <button onclick="openModal()">Let's Talk</button>
+    </div>
+    <div class="bak">
+      <img src="images/bak.jpg" alt="My Profile">
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services">
+    <h2>My Services - What I Do</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>UL/UX</h3>
+        <p>Crafting UI/UX that makes every interaction simple, engaging, and visually appealing.</p>
+      </div>
+      <div class="card">
+        <h3>Graphic Designer</h3>
+        <p>I create visually compelling designs that help businesses grow and succeed.</p>
+      </div>
+      <div class="card">
+        <h3>Web Designer</h3>
+        <p>I build visually appealing and user-friendly websites that enhance your presence online.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Modal -->
+  <div id="contactModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3>Send me a message</h3>
+      <form id="contactForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <!-- WhatsApp Option -->
+      <a class="whatsapp-btn" 
+         href="https://wa.me/252638090539" 
+         target="_blank"
+         title="WhatsApp: +252638090539">
+         <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <!-- Scripts -->
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle('light-mode');
+      const icon = document.querySelector('.toggle-icon');
+      icon.classList.toggle('fa-moon');
+      icon.classList.toggle('fa-sun');
+    }
+    function openModal() { document.getElementById('contactModal').style.display = 'block'; }
+    function closeModal() { document.getElementById('contactModal').style.display = 'none'; }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('contactModal');
+      if (event.target === modal) { modal.style.display = "none"; }
+    }
+
+    // Toast
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.innerText = msg;
+      toast.className = "toast show";
+      setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+    }
+
+    // AJAX form submit
+    document.getElementById("contactForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      try {
+        await fetch("https://formsubmit.co/mohammedabdikadir591@gmail.com", {
+          method: "POST",
+          body: formData
+        });
+        showToast("✅ You succeeded, your message has been sent.");
+        this.reset();
+      } catch (err) {
+        showToast("❌ Your message was not sent please try again.");
+      }
+    });
+  </script>
+
+</body>
+</html>
